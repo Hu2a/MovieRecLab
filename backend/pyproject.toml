@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "moviereclab"
+version = "0.1.0"
+description = "MovieLens recommendation engineering and learning lab"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2,<3",
+    "pandas>=2.2,<3",
+    "scipy>=1.14,<2",
+    "pydantic>=2,<3",
+    "PyYAML>=6,<7",
+    "python-dotenv>=1,<2",
+    "truststore>=0.10,<1",
+    "fastapi>=0.148.0",
+    "uvicorn>=0.30",
+    "argon2-cffi>=25.1.0",
+    "torch>=2.6,<3",
+    "scikit-learn>=1.7,<2",
+    "lightgbm>=4.6,<5",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+    "ipykernel>=6,<8",
+    "debugpy>=1.8,<2",
+    "nbclient>=0.10,<1",
+    "httpx>=0.28.1",
+]
+
+[project.scripts]
+moviereclab = "moviereclab.cli:main"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = '-m "not learning"'
+markers = ["learning: learner acceptance; intentionally fails until TODOs are implemented", "day02: Day02 learner acceptance", "day03: Day03 ItemCF learner acceptance", "day04: Day04 BPR-MF learner acceptance", "day05: Day05 RRF and ranking feature learner acceptance", "day06: Day06 ranking learner acceptance", "day07: Day07 MMR and diversity learner acceptance", "day08: Day08 account feedback and profile learner acceptance", "day09: Day09 experiment protocol and analysis learner acceptance"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "MovieRecLab: environment smoke",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "moviereclab.cli",
+      "args": [
+        "smoke"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+      "console": "integratedTerminal",
+      "pythonArgs": ["-Xfrozen_modules=off"]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# 在C上评估有限配置；冻结后D只报告这些预登记对照。
+strategies: [full, no_coarse, no_fine, no_mmr, popularity, itemcf, mf, fusion, lr_only, fine_only, without_popularity, without_itemcf, without_mf]
+lambdas: [1.0, 0.8, 0.5, 0.2]
+bootstrap_repeats: 1000
